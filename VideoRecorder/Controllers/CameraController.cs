@@ -274,8 +274,6 @@ public class CameraController : Controller
     [HttpPost]
     public async Task<IActionResult> EditRtsp(Camera camera)
     {
-        // if (ModelState.IsValid) { } we dont need this for now
-        
         await LoadServersAsync();
         _context.Camera.Update(camera);
         await _context.SaveChangesAsync();
@@ -653,7 +651,6 @@ public class CameraController : Controller
     public IActionResult UdpDiscover()
     {
         var results = new List<string>();
-
         try
         {
             UdpDiscoveryTools.SendDiscovery();

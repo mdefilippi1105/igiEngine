@@ -567,6 +567,17 @@
     <script>
         async function startScan() {
             const ip = document.getElementById('ipInput').value;
+            
+            // regex to make sure you are entering an ip address
+            const regex = /^((25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(25[0-5]|2[0-4]\d|1?\d?\d)$/;
+            
+            // stop if the ip is invalid
+            if (!regex.test(ip)) {
+                alert('Please enter a valid IP address (e.g. 192.168.1.100');
+                return;
+            }
+            
+            
             document.getElementById('scanSpinner').classList.remove('d-none'); // show the spinner
             document.getElementById('subnetResults').innerHTML = '';
             try {
@@ -583,6 +594,9 @@
                 if (results.length === 0 ) { // nothin' found
                     document.getElementById('subnetResults').innerHTML = "Unfortunately, no devices were found."
                     + "\nPlease check your network connection."
+                }
+                if (results.length === 0 ){
+                    document.getElementById('scanSpinner').classList.add('d-none'); // hide spinner
                 }
             } catch (error) {
                 document.getElementById('subnetResults').innerHTML = error.message;
@@ -625,7 +639,6 @@
     
     <script>
         async function runOnvifDiscover() {
-            
             const username = document.getElementById('onvifUsername').value;
             const password = document.getElementById('onvifPassword').value;
             const results = document.getElementById('onvifResults');
